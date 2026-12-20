@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   deploy:
+    # Nothing to deploy to until the cloud-in-ten/ec2 stack is applied and
+    # AWS_ROLE_ARN is set. Skip instead of failing every push in the meantime.
+    if: vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
