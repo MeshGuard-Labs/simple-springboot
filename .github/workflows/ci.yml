@@ -27,5 +27,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: simple-springboot-jar
-          path: target/*.jar
+          # Only the repackaged fat jar; *.jar.original has no boot loader and
+          # will not start with java -jar.
+          path: |
+            target/*.jar
+            !target/*.jar.original
           if-no-files-found: error
