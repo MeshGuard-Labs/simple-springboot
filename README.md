@@ -84,7 +84,7 @@ That creates the ECR repository, builds the image, pushes it, and applies the EC
 
 ### Jar on EC2, deployed by CI
 
-`.github/workflows/deploy.yml` does it on every push to `main` that touches code:
+`.github/workflows/deploy.yml` runs on a version tag (`git tag v0.1.0 && git push --tags`) or when started by hand from the Actions tab — not on every push. Steps:
 
 1. `mvn package`
 2. assume an AWS role through OIDC — no stored access key

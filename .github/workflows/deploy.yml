@@ -1,14 +1,10 @@
 name: Deploy
 
 on:
+  # A deploy is a decision, not a side effect of a push: it runs when you tag a
+  # version, or when you start it by hand from the Actions tab.
   push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "pom.xml"
-      - "Dockerfile"
-      - "Dockerfile.runtime"
-      - ".github/workflows/deploy.yml"
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
