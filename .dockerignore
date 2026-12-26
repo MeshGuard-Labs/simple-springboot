@@ -1,0 +1,6 @@
+.git/
+.idea/
+*.iml
+*.md
+# target/ is intentionally kept: Dockerfile.runtime copies target/*.jar.
+# If you only ever use the multi-stage Dockerfile, add target/ back here.

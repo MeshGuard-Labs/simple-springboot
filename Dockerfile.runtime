@@ -1,0 +1,23 @@
+# Runtime-only image: copies a jar you already built locally.
+# Use this when the machine running the deploy has a JDK and you want a fast
+# loop (mvn package, then docker build ~1s, no Maven downloads in the image).
+#
+#   mvn -B -DskipTests package
+#   cd ../cloud-in-ten && make up APP_DIR=../simple-springboot \
+#     DOCKERFILE=../simple-springboot/Dockerfile.runtime
+
+ARG JRE_IMAGE=eclipse-temurin:21-jre
+
+FROM ${JRE_IMAGE}
+
+RUN groupadd --system app && useradd --system --gid app --no-create-home app
+
+WORKDIR /app
+COPY target/*.jar /app/app.jar
+
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError -XX:+UseSerialGC"
+
+USER app
+EXPOSE 8080
+
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
